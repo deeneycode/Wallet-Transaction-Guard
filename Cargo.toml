@@ -1,0 +1,28 @@
+[workspace]
+members = [
+    "crates/txguard-core",
+    "crates/txguard-api",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Wallet Transaction Guard"]
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+base64 = "0.21"
+bincode = "1"
+bs58 = "0.5"
+
+# Pinned together — mismatches cause linker errors
+solana-sdk        = "1.18"
+solana-client     = "1.18"
+solana-program    = "1.18"

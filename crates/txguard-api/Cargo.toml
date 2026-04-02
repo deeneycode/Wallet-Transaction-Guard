@@ -1,0 +1,25 @@
+[package]
+name = "txguard-api"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "txguard-api"
+path = "src/main.rs"
+
+[dependencies]
+txguard-core = { path = "../txguard-core" }
+
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+axum = { version = "0.7", features = ["json", "macros"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "timeout"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+axum-test = "14"
